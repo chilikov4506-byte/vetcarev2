@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetCare Pro — Модерна Ветеринарна Клиника София</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:       #080810;
+    --dark:        #0e0e1a;
+    --dark-mid:    #14141f;
+    --dark-light:  #1c1c2e;
+    --neon:        #00e5a0;
+    --neon-dark:   #00b87a;
+    --neon-pale:   rgba(0,229,160,0.08);
+    --purple:      #7c5cbf;
+    --purple-soft: #a07de0;
+    --blue-neon:   #4fc3f7;
+    --white:       #f0f4ff;
+    --gray:        #6b7499;
+    --gray-light:  #1e1e30;
+    --text:        #c8d0e8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .section { padding: 90px 0; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,8,16,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,229,160,0.15);
+    padding: 0 28px;
+  }
+  nav .inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.4rem; color: var(--white); text-decoration: none;
+    display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--neon); display: flex; align-items: center;
+    justify-content: center; font-size: 1rem;
+  }
+  .logo span { color: var(--neon); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+    color: var(--gray); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-cta {
+    background: var(--neon) !important; color: var(--black) !important;
+    padding: 9px 22px !important; border-radius: 6px !important;
+    font-weight: 700 !important; transition: all 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--neon-dark) !important; }
+  @media(max-width:680px){ .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding-top: 68px;
+    background: var(--dark);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* Grid pattern background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  /* Glow orbs */
+  .orb1 {
+    position: absolute; top: 10%; right: 5%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .orb2 {
+    position: absolute; bottom: 5%; left: 0%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,92,191,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero .container { position: relative; z-index: 1; }
+  .hero-inner {
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  @media(max-width:740px){ .hero-inner { grid-template-columns: 1fr; } }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.25);
+    color: var(--neon); font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 7px 16px; border-radius: 4px;
+    margin-bottom: 24px; animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+    color: var(--white); line-height: 1.05; letter-spacing: -1px;
+    margin-bottom: 20px; animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .neon { color: var(--neon); }
+  .hero h1 .block {
+    display: block;
+    background: linear-gradient(90deg, var(--neon), var(--blue-neon));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1rem; font-weight: 400; color: var(--gray);
+    line-height: 1.75; max-width: 440px; margin-bottom: 36px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-sub strong { color: var(--text); }
+
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-neon {
+    background: var(--neon); color: var(--black);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem;
+    padding: 14px 28px; border-radius: 6px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 0 24px rgba(0,229,160,0.3);
+    transition: all 0.25s;
+  }
+  .btn-neon:hover { background: var(--neon-dark); box-shadow: 0 0 36px rgba(0,229,160,0.5); }
+  .btn-outline-neon {
+    background: transparent; color: var(--text);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.9rem;
+    padding: 14px 28px; border-radius: 6px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--gray-light); transition: all 0.2s;
+  }
+  .btn-outline-neon:hover { border-color: var(--neon); color: var(--neon); }
+
+  .hero-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--dark-light); border: 1px solid var(--gray-light);
+    color: var(--gray); padding: 7px 14px; border-radius: 4px; font-size: 0.82rem; font-weight: 500;
+  }
+
+  /* Right card */
+  .hero-panel {
+    background: var(--dark-mid);
+    border: 1px solid var(--gray-light);
+    border-top: 2px solid var(--neon);
+    border-radius: 12px; overflow: hidden;
+    animation: fadeUp 0.6s 0.15s ease both;
+    box-shadow: 0 0 40px rgba(0,229,160,0.08);
+  }
+  .panel-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-header h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 1px; color: var(--text);
+  }
+  .live-badge {
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.3);
+    color: var(--neon); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 4px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .live-badge::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s infinite; }
+
+  .price-rows { list-style: none; }
+  .pr-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+  .pr-row:last-child { border-bottom: none; }
+  .pr-row:hover { background: var(--neon-pale); }
+  .pr-name {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.9rem; font-weight: 500; color: var(--text);
+  }
+  .pr-val {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1rem; color: var(--neon);
+  }
+  .panel-footer {
+    padding: 18px 24px;
+    background: var(--dark-light);
+    border-top: 1px solid var(--gray-light);
+  }
+  .panel-footer a {
+    display: block; text-align: center;
+    background: var(--neon); color: var(--black);
+    font-weight: 700; font-size: 0.85rem;
+    padding: 12px; border-radius: 6px; text-decoration: none;
+    transition: background 0.2s;
+    box-shadow: 0 0 20px rgba(0,229,160,0.2);
+  }
+  .panel-footer a:hover { background: var(--neon-dark); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--dark-light); border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light); padding: 28px 0;
+  }
+  .stats-inner {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; text-align: center;
+  }
+  @media(max-width:600px){ .stats-inner { grid-template-columns: repeat(2,1fr); gap: 20px; } }
+  .stat-item { padding: 0 20px; border-right: 1px solid var(--gray-light); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2.4rem; color: var(--neon); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 6px; }
+
+  /* ── SECTION LABELS ── */
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.2);
+    color: var(--neon); font-size: 0.7rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--white);
+    line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 56px;
+  }
+  .sec-title span { color: var(--neon); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--dark); }
+  .sv-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .sv-card {
+    background: var(--dark-mid); border: 1px solid var(--gray-light);
+    border-radius: 10px; padding: 28px 24px; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .sv-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--blue-neon));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .sv-card:hover { border-color: rgba(0,229,160,0.3); background: var(--dark-light); }
+  .sv-card:hover::before { transform: scaleX(1); }
+  .sv-card:hover { box-shadow: 0 0 30px rgba(0,229,160,0.07); }
+  .sv-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2.5rem; color: rgba(0,229,160,0.1); line-height: 1; margin-bottom: 12px;
+  }
+  .sv-card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    color: var(--white); margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .sv-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+  .sv-price-tag {
+    display: inline-flex; align-items: center;
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.2);
+    color: var(--neon); font-size: 0.8rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 4px;
+  }
+
+  /* ── TEAM ── */
+  .team { background: var(--dark-mid); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  }
+  .team-card {
+    background: var(--dark); border: 1px solid var(--gray-light);
+    border-radius: 10px; padding: 30px 26px; transition: all 0.3s;
+  }
+  .team-card:hover { border-color: rgba(0,229,160,0.3); box-shadow: 0 0 24px rgba(0,229,160,0.06); }
+  .team-av {
+    width: 72px; height: 72px; border-radius: 10px;
+    background: var(--dark-light); border: 1px solid var(--gray-light);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    margin-bottom: 18px;
+  }
+  .team-card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .team-role { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--neon); margin-bottom: 12px; }
+  .team-card p { font-size: 0.84rem; color: var(--gray); line-height: 1.6; }
+  .team-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  .team-tag {
+    background: var(--dark-light); color: var(--gray);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 4px;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--dark); }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .rev-card {
+    background: var(--dark-mid); border: 1px solid var(--gray-light);
+    border-radius: 10px; padding: 28px 24px; transition: border-color 0.25s;
+  }
+  .rev-card:hover { border-color: rgba(0,229,160,0.25); }
+  .rev-pet-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+  .rev-stars { color: var(--neon); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 12px; }
+  .rev-text { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 18px; }
+  .rev-author { display: flex; align-items: center; gap: 12px; }
+  .rev-av {
+    width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0;
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: var(--neon);
+  }
+  .rev-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+  .rev-pet { font-size: 0.76rem; color: var(--gray); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--dark-mid); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start; }
+  @media(max-width:700px){ .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .contact-info h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.4rem;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .ci { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+  .ci-ico {
+    width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+    background: var(--neon-pale); border: 1px solid rgba(0,229,160,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .ci h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .ci p { font-size: 0.9rem; color: var(--text); }
+  .ci a { color: var(--neon); font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+  .ci a:hover { text-decoration: underline; }
+
+  .emerg-box {
+    background: linear-gradient(135deg, rgba(231,76,60,0.15), rgba(192,57,43,0.1));
+    border: 1px solid rgba(231,76,60,0.3);
+    border-radius: 10px; padding: 20px 22px; margin-top: 24px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .emerg-box .ico { font-size: 1.8rem; flex-shrink: 0; }
+  .emerg-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; }
+  .emerg-box strong { color: #ff6b6b; font-size: 0.95rem; display: block; margin-bottom: 2px; }
+
+  /* Form */
+  .cf {
+    background: var(--dark); border: 1px solid var(--gray-light);
+    border-top: 2px solid var(--neon); border-radius: 12px; padding: 36px 32px;
+  }
+  .cf h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .cf-row { margin-bottom: 16px; }
+  .cf-row label {
+    display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 7px;
+  }
+  .cf-row input, .cf-row textarea, .cf-row select {
+    width: 100%; background: var(--dark-mid);
+    border: 1px solid var(--gray-light); border-radius: 6px;
+    color: var(--text); font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem; padding: 11px 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .cf-row input:focus, .cf-row textarea:focus, .cf-row select:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 3px rgba(0,229,160,0.1);
+  }
+  .cf-row textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+  .btn-submit-neon {
+    width: 100%; background: var(--neon); color: var(--black);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
+    border: none; border-radius: 6px; cursor: pointer;
+    padding: 14px 32px; transition: all 0.25s;
+    box-shadow: 0 0 24px rgba(0,229,160,0.25);
+  }
+  .btn-submit-neon:hover { background: var(--neon-dark); box-shadow: 0 0 36px rgba(0,229,160,0.4); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--gray-light);
+    padding: 32px 0; text-align: center;
+  }
+  .f-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.3rem; color: var(--white); margin-bottom: 8px;
+  }
+  .f-logo span { color: var(--neon); }
+  footer p { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── FLOAT ── */
+  .phone-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    background: var(--neon); color: var(--black);
+    width: 56px; height: 56px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; text-decoration: none;
+    box-shadow: 0 0 24px rgba(0,229,160,0.5);
+    animation: glowPulse 2.5s infinite;
+  }
+  @keyframes glowPulse {
+    0%,100%{ box-shadow: 0 0 24px rgba(0,229,160,0.4); }
+    50%{ box-shadow: 0 0 48px rgba(0,229,160,0.8); }
+  }
+
+  @media(max-width:600px){
+    .hero-btns { flex-direction: column; }
+    .hero-inner { gap: 36px; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <a class="logo" href="#">
+      <div class="logo-mark">🐾</div>
+      Vet<span>Care</span> Pro
+    </a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#team">Екип</a>
+      <a href="#reviews">Отзиви</a>
+      <a href="#contact" class="nav-cta">Запази час →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Модерна ветеринарна клиника — София</div>
+        <h1>
+          Здравето на<br>
+          <span class="block">любимеца ти</span>
+          е наш приоритет
+        </h1>
+        <p class="hero-sub">
+          <strong>VetCare Pro</strong> е модерна ветеринарна клиника с най-ново оборудване, екип от специалисти и онлайн записване 24/7. Защото любимецът ти заслужава най-доброто.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-neon" href="#contact">🐾 Запази час онлайн</a>
+          <a class="btn-outline-neon" href="#services">Виж услугите →</a>
+        </div>
+        <div class="hero-chips">
+          <div class="chip">🐕 Кучета</div>
+          <div class="chip">🐈 Котки</div>
+          <div class="chip">🐇 Екзотични</div>
+          <div class="chip">⚡ 24/7 Спешни</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-panel">
+          <div class="panel-header">
+            <h3>📋 Ценова листа</h3>
+            <div class="live-badge">Отворено</div>
+          </div>
+          <ul class="price-rows">
+            <li class="pr-row"><span class="pr-name">🩺 Профилактичен преглед</span><span class="pr-val">20 €</span></li>
+            <li class="pr-row"><span class="pr-name">💉 Ваксинация</span><span class="pr-val">от 15 €</span></li>
+            <li class="pr-row"><span class="pr-name">🔬 Кастрация</span><span class="pr-val">от 80 €</span></li>
+            <li class="pr-row"><span class="pr-name">📋 Чипиране & Паспорт</span><span class="pr-val">от 25 €</span></li>
+            <li class="pr-row"><span class="pr-name">🦷 Зъбен камък</span><span class="pr-val">от 60 €</span></li>
+            <li class="pr-row"><span class="pr-name">🔭 Ехография</span><span class="pr-val">от 35 €</span></li>
+          </ul>
+          <div class="panel-footer">
+            <a href="#contact">→ Запази час онлайн сега</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Години на пазара</div></div>
+      <div class="stat-item"><div class="stat-num">3000+</div><div class="stat-label">Пациенти годишно</div></div>
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Специалисти</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Спешна помощ</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="tag">Услуги</div>
+    <div class="sec-title">Пълна грижа за<br>вашия <span>любимец</span></div>
+    <div class="sv-grid">
+      <div class="sv-card">
+        <div class="sv-num">01</div>
+        <h3>Профилактични прегледи</h3>
+        <p>Цялостен преглед, измервания, зъби, очи, уши. Превенцията е най-добрата медицина.</p>
+        <div class="sv-price-tag">от 20 €</div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">02</div>
+        <h3>Ваксинации & Паспорти</h3>
+        <p>Пълна схема ваксини за кучета и котки. Международен ветеринарен паспорт на място.</p>
+        <div class="sv-price-tag">от 15 €</div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">03</div>
+        <h3>Хирургия & Кастрация</h3>
+        <p>Модерна операционна, упойка под контрол, следоперативни грижи и проследяване.</p>
+        <div class="sv-price-tag">от 80 €</div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">04</div>
+        <h3>Образна диагностика</h3>
+        <p>Дигитален рентген и ехография на място — бърза и точна диагноза без чакане.</p>
+        <div class="sv-price-tag">от 35 €</div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">05</div>
+        <h3>Лабораторни изследвания</h3>
+        <p>Кръвни изследвания, урина, паразитология — резултати в рамките на часа.</p>
+        <div class="sv-price-tag">от 25 €</div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">06</div>
+        <h3>Спешна помощ 24/7</h3>
+        <p>Денонощна спешна линия и дежурен лекар. При спешност — незабавна реакция.</p>
+        <div class="sv-price-tag">Обади се</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team section" id="team">
+  <div class="container">
+    <div class="tag">Екипът</div>
+    <div class="sec-title">Нашите <span>специалисти</span></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av">👩‍⚕️</div>
+        <h3>Д-р Мария Стоянова</h3>
+        <div class="team-role">Управител & Хирург</div>
+        <p>12 години опит. Специализирала в Германия по мека тъканна хирургия.</p>
+        <div class="team-tags"><span class="team-tag">Хирургия</span><span class="team-tag">Ортопедия</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">👨‍⚕️</div>
+        <h3>Д-р Иван Георгиев</h3>
+        <div class="team-role">Интернист & Диагностик</div>
+        <p>Специалист по вътрешни болести и образна диагностика. Сертифициран по ехография.</p>
+        <div class="team-tags"><span class="team-tag">Диагностика</span><span class="team-tag">Ехография</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">👩‍⚕️</div>
+        <h3>Д-р Елена Василева</h3>
+        <div class="team-role">Дерматолог & Екзотични</div>
+        <p>Единственият специалист по дерматология и екзотични животни в района.</p>
+        <div class="team-tags"><span class="team-tag">Дерматология</span><span class="team-tag">Екзотични</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="tag">Отзиви</div>
+    <div class="sec-title">Казват за <span>нас</span></div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <span class="rev-pet-icon">🐕</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Намерих накрая клиника с истинско ниво! Рентгенът и ехографията се направиха на момента. Д-р Стоянова обясни всичко подробно. Само тук от сега нататък."</p>
+        <div class="rev-author">
+          <div class="rev-av">ПН</div>
+          <div><div class="rev-name">Петър Н.</div><div class="rev-pet">собственик на Арго (немска овчарка)</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <span class="rev-pet-icon">🐈</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Котката ми беше оперирана спешно в събота вечер. Екипът реагира бързо, всичко мина добре. Видимо знаят какво правят — модерна апаратура и отдаден екип."</p>
+        <div class="rev-author">
+          <div class="rev-av">СВ</div>
+          <div><div class="rev-name">Симона В.</div><div class="rev-pet">собственичка на Мия (котка)</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <span class="rev-pet-icon">🦜</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Д-р Василева е единственият ветеринар в София, когото намерих за папагала ми. Изключително компетентна. Записването онлайн е супер удобно!"</p>
+        <div class="rev-author">
+          <div class="rev-av">КД</div>
+          <div><div class="rev-name">Калина Д.</div><div class="rev-pet">собственичка на Лоро (папагал)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="tag">Записване</div>
+    <div class="sec-title">Запазете <span>час</span></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Намерете ни</h3>
+        <div class="ci">
+          <div class="ci-ico">📍</div>
+          <div><h4>Адрес</h4><p>бул. Черни Връх 54, кв. Лозенец, София</p></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">📞</div>
+          <div><h4>Телефон</h4><a href="tel:+359888654321">0888 654 321</a></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">🕐</div>
+          <div><h4>Работно време</h4><p>Пон–Пет: 08:00–20:00<br>Съб–Нед: 09:00–17:00<br><strong style="color:var(--neon)">Спешни: 24/7</strong></p></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">✉️</div>
+          <div><h4>Имейл</h4><p>vetcarepro.sofia@gmail.com</p></div>
+        </div>
+        <div class="emerg-box">
+          <div class="ico">🚨</div>
+          <p><strong>Спешен случай 24/7</strong>Обадете се веднага — дежурен лекар е на линия по всяко време.</p>
+        </div>
+      </div>
+
+      <div class="cf">
+        <h3>🐾 Запази час онлайн</h3>
+        <div class="cf-row">
+          <label>Вашето име</label>
+          <input type="text" placeholder="Иван Иванов">
+        </div>
+        <div class="cf-row">
+          <label>Телефон</label>
+          <input type="tel" placeholder="08XX XXX XXX">
+        </div>
+        <div class="cf-row">
+          <label>Вид животно</label>
+          <select>
+            <option>— Изберете —</option>
+            <option>🐕 Куче</option>
+            <option>🐈 Котка</option>
+            <option>🐇 Заек</option>
+            <option>🦜 Птица / Папагал</option>
+            <option>🐹 Гризач</option>
+            <option>Друго екзотично</option>
+          </select>
+        </div>
+        <div class="cf-row">
+          <label>Причина за посещение</label>
+          <select>
+            <option>— Изберете —</option>
+            <option>Профилактичен преглед</option>
+            <option>Ваксинация</option>
+            <option>Болно животно</option>
+            <option>Кастрация / Стерилизация</option>
+            <option>Образна диагностика</option>
+            <option>Лабораторни изследвания</option>
+            <option>Зъбен камък</option>
+            <option>Спешен случай</option>
+          </select>
+        </div>
+        <div class="cf-row">
+          <label>Желана дата и час</label>
+          <input type="text" placeholder="напр. вторник 10:00">
+        </div>
+        <div class="cf-row">
+          <label>Симптоми или бележки</label>
+          <textarea placeholder="Опишете накратко..."></textarea>
+        </div>
+        <button class="btn-submit-neon" type="button">🐾 Запази часа →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-logo">Vet<span>Care</span> Pro</div>
+    <p>бул. Черни Връх 54, София · 0888 654 321 · © 2025 Всички права запазени</p>
+  </div>
+</footer>
+
+<a class="phone-float" href="tel:+359888654321">📞</a>
+
+</body>
+</html>
